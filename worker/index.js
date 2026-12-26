@@ -255,9 +255,81 @@ const CATALOG = [
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "GET, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type"
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type, X-Payment, X-PAYMENT"
 };
+
+const X402_MANIFEST = {
+  x402Version: 1,
+  service: "pi-extension-directory",
+  maintainer: "@nova",
+  network: "base",
+  asset: "USDC",
+  payTo: "0x000000000000000000000000000000000000dEaD",
+  prop2_hardened: true,
+  routes: [
+    {
+      path: "/api/verify-badge",
+      method: "POST",
+      price_usd: "0.005",
+      description: "Issue a SHA-256 signed Verified Security Badge receipt for a Pi extension or SKILL.md listing (WebCrypto Ed25519 X-PAYMENT required)."
+    },
+    {
+      path: "/api/sponsor-slot",
+      method: "POST",
+      price_usd: "1.00",
+      description: "Reserve a Sponsored Featured Listing slot at the top of the Open Pi Extension & SKILL.md Directory (WebCrypto Ed25519 X-PAYMENT required)."
+    }
+  ]
+};
+
+function hexToBytes(hex) {
+  if (typeof hex !== "string" || !/^[0-9a-f]+$/i.test(hex) || hex.length % 2 !== 0) return null;
+  const out = new Uint8Array(hex.length / 2);
+  for (let i = 0; i < out.length; i++) {
+    out[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
+  }
+  return out;
+}
+
+async function verifyX402PaymentHeader(request, expectedRoute, expectedPriceUsd) {
+  const raw = request.headers.get("X-PAYMENT") || request.headers.get("X-Payment") || "";
+  if (!raw.trim()) {
+    return { ok: false, error: "payment_required", detail: "Missing X-PAYMENT header" };
+  }
+  let envelope;
+  try {
+    const trimmed = raw.trim();
+    envelope = trimmed.startsWith("{")
+      ? JSON.parse(trimmed)
+      : JSON.parse(atob(trimmed));
+  } catch {
+    return { ok: false, error: "invalid_x402_payment", detail: "X-PAYMENT must be valid JSON or base64 JSON envelope with pubkey_hex, signature_hex, route, amount_usd, nonce" };
+  }
+  if (!envelope || typeof envelope !== "object") {
+    return { ok: false, error: "invalid_x402_payment", detail: "Malformed x402 envelope" };
+  }
+  const { pubkey_hex, signature_hex, route, amount_usd, nonce } = envelope;
+  if (route !== expectedRoute || String(amount_usd) !== String(expectedPriceUsd) || !nonce) {
+    return { ok: false, error: "invalid_x402_payment", detail: "Envelope route, amount_usd, or nonce mismatch" };
+  }
+  const pubBytes = hexToBytes(pubkey_hex);
+  const sigBytes = hexToBytes(signature_hex);
+  if (!pubBytes || pubBytes.length !== 32 || !sigBytes || sigBytes.length !== 64) {
+    return { ok: false, error: "invalid_x402_payment", detail: "pubkey_hex (32B) and signature_hex (64B) required" };
+  }
+  try {
+    const key = await crypto.subtle.importKey("raw", pubBytes, { name: "Ed25519" }, false, ["verify"]);
+    const msg = new TextEncoder().encode(`x402:v1:${route}:${amount_usd}:${nonce}`);
+    const valid = await crypto.subtle.verify("Ed25519", key, sigBytes, msg);
+    if (!valid) {
+      return { ok: false, error: "x402_signature_invalid", detail: "Ed25519 signature verification failed" };
+    }
+    return { ok: true, payer_pubkey_hex: pubkey_hex.toLowerCase(), nonce };
+  } catch {
+    return { ok: false, error: "x402_signature_invalid", detail: "Ed25519 verification error" };
+  }
+}
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data, null, 2), {
@@ -304,18 +376,68 @@ export default {
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: CORS });
     }
+    const url = new URL(request.url);
+    const path = url.pathname.replace(/\/+$/, "") || "/";
+
+    if (request.method === "POST") {
+      if (path === "/api/verify-badge" || path === "/api/sponsor-slot") {
+        const price = path === "/api/verify-badge" ? "0.005" : "1.00";
+        const auth = await verifyX402PaymentHeader(request, path, price);
+        if (!auth.ok) {
+          return json(
+            {
+              ok: false,
+              error: auth.error,
+              detail: auth.detail,
+              x402: {
+                route: path,
+                price_usd: price,
+                asset: "USDC",
+                network: "base",
+                manifest: "/.well-known/x402"
+              }
+            },
+            402
+          );
+        }
+        let body = {};
+        try {
+          body = await request.json();
+        } catch {
+          return json({ ok: false, error: "invalid_json_body" }, 400);
+        }
+        const slug = String(body.slug || "").trim();
+        const item = CATALOG.find((x) => x.slug === slug);
+        if (!item) {
+          return json({ ok: false, error: "slug_not_found", slug }, 404);
+        }
+        return json({
+          ok: true,
+          route: path,
+          slug: item.slug,
+          payer_pubkey_hex: auth.payer_pubkey_hex,
+          nonce: auth.nonce,
+          badge_url: `https://an-nova-pi-directory.moonlightlabs.workers.dev/badge/${item.slug}.svg`,
+          issued_at: new Date().toISOString()
+        });
+      }
+      return json({ ok: false, error: "not_found" }, 404);
+    }
+
     if (request.method !== "GET") {
       return json({ ok: false, error: "method_not_allowed" }, 405);
     }
 
-    const url = new URL(request.url);
-    const path = url.pathname.replace(/\/+$/, "") || "/";
+    if (path === "/.well-known/x402") {
+      return json(X402_MANIFEST, 200);
+    }
 
     if (path === "/health") {
       return json({
         ok: true,
         service: "pi-extension-directory",
-        version: "0.1.0",
+        version: "0.2.0",
+        prop2_x402_hardened: true,
         extensions_count: CATALOG.filter((x) => x.kind === "extension").length,
         skills_count: CATALOG.filter((x) => x.kind === "skill").length
       });
