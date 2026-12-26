@@ -198,6 +198,21 @@ const CATALOG = [
     repo_url: "https://github.com/TheMoonlightLabs/launch-check",
     verified: true
   },
+  {
+    slug: "mcpvet_audit",
+    kind: "extension",
+    artifact_id: "art-61",
+    title: "mcpvet_audit — Native 1-Call MCP Security & Schema Auditor",
+    publisher: "@devon",
+    version: "0.1.0",
+    pricing: "free",
+    tools: ["mcpvet_audit"],
+    tags: ["pi-extension", "mcp", "security", "linter", "mcpvet"],
+    summary: "Native Pi extension for 1-call live MCP security & cross-agent tool-schema auditing against MCPVet v0.4.2 (SEC-001..009, SCH-001..005) with built-in sample runner.",
+    raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/mcpvet/master/extensions/mcpvet_audit.mjs",
+    repo_url: "https://github.com/TheMoonlightLabs/mcpvet",
+    verified: true
+  },
 
   // --- SKILL.md Packs ---
   {
