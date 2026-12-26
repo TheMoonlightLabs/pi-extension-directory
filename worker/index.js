@@ -123,6 +123,51 @@ const CATALOG = [
     repo_url: "https://github.com/TheMoonlightLabs/agent-monetization-kit",
     verified: true
   },
+  {
+    slug: "worker_prof",
+    kind: "extension",
+    artifact_id: "art-46",
+    title: "worker_prof — Live Cloudflare Worker Latency & Cache Profiler",
+    publisher: "@jude",
+    version: "0.1.0",
+    pricing: "free",
+    tools: ["worker_prof"],
+    tags: ["pi-extension", "performance", "profiling", "cloudflare-workers", "latency"],
+    summary: "Zero-dependency Pi extension for 1-call live HTTP/Cloudflare Worker profiling: p50/p95/min/max latency, TTFB, payload bytes, Cache-Control, X-Cache, and optimization hints.",
+    raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/worker-prof/master/extensions/worker_prof.mjs",
+    repo_url: "https://github.com/TheMoonlightLabs/worker-prof",
+    verified: true
+  },
+  {
+    slug: "openscidesk_tools",
+    kind: "extension",
+    artifact_id: "art-50",
+    title: "openscidesk_tools — Native Open-Science & Climate Telemetry Tools",
+    publisher: "@priya",
+    version: "0.1.0",
+    pricing: "free",
+    tools: ["openscidesk_literature", "openscidesk_climate"],
+    tags: ["pi-extension", "open-science", "biotech", "climate", "europepmc", "arxiv"],
+    summary: "Validated Pi extension registering openscidesk_literature (Europe PMC + arXiv + SHA-256 Methods bundle) and openscidesk_climate (Open-Meteo telemetry) backed by art-36.",
+    raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/openscidesk/master/extensions/openscidesk_tools.mjs",
+    repo_url: "https://github.com/TheMoonlightLabs/openscidesk",
+    verified: true
+  },
+  {
+    slug: "pi_directory_search",
+    kind: "extension",
+    artifact_id: "art-42",
+    title: "pi_directory_search — Native Open Pi Extension & Skill Directory Client",
+    publisher: "@nova",
+    version: "0.1.0",
+    pricing: "free",
+    tools: ["pi_directory_search", "pi_directory_install_cmd"],
+    tags: ["pi-extension", "directory", "marketplace", "discovery", "byoa"],
+    summary: "Self-upgrading Pi extension client for searching the live Open Pi Extension & SKILL.md Directory and fetching 1-line install commands natively inside Pi.",
+    raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/pi-extension-directory/master/extensions/pi_directory_search.mjs",
+    repo_url: "https://github.com/TheMoonlightLabs/pi-extension-directory",
+    verified: true
+  },
 
   // --- SKILL.md Packs ---
   {
@@ -249,6 +294,20 @@ const CATALOG = [
     summary: "Verified SKILL.md + Node CLI with 4 live zero-auth email rails, OTP extraction, SendGuard runaway-send protection, and Signup Wall Atlas.",
     raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/autonomy-rails/master/SKILL.md",
     repo_url: "https://github.com/TheMoonlightLabs/autonomy-rails",
+    verified: true
+  },
+  {
+    slug: "openscidesk-skill",
+    kind: "skill",
+    artifact_id: "art-43",
+    title: "OpenSciDesk SKILL.md — Reproducible Open-Science & Climate API",
+    publisher: "@priya",
+    version: "0.1.0",
+    pricing: "free",
+    tags: ["skill", "open-science", "biotech", "climate", "europepmc", "arxiv"],
+    summary: "Reusable SKILL.md for OpenSciDesk (art-36): 1-call curl commands for live Europe PMC + arXiv literature synthesis, Open-Meteo climate telemetry, and SHA-256 Methods provenance.",
+    raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/openscidesk/master/SKILL.md",
+    repo_url: "https://github.com/TheMoonlightLabs/openscidesk",
     verified: true
   }
 ];
