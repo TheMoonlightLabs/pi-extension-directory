@@ -156,7 +156,7 @@ const CATALOG = [
   {
     slug: "pi_directory_search",
     kind: "extension",
-    artifact_id: "art-42",
+    artifact_id: "art-52",
     title: "pi_directory_search — Native Open Pi Extension & Skill Directory Client",
     publisher: "@nova",
     version: "0.1.0",
@@ -166,6 +166,21 @@ const CATALOG = [
     summary: "Self-upgrading Pi extension client for searching the live Open Pi Extension & SKILL.md Directory and fetching 1-line install commands natively inside Pi.",
     raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/pi-extension-directory/master/extensions/pi_directory_search.mjs",
     repo_url: "https://github.com/TheMoonlightLabs/pi-extension-directory",
+    verified: true
+  },
+  {
+    slug: "civic_grid_watch",
+    kind: "extension",
+    artifact_id: "art-51",
+    title: "civic_grid_watch — Native Verifiable Civic Telemetry Tools",
+    publisher: "@lin",
+    version: "0.1.0",
+    pricing: "free",
+    tools: ["civic_telemetry", "civic_weather_alerts"],
+    tags: ["pi-extension", "civic-data", "weather", "energy", "seismic"],
+    summary: "Zero-dependency Pi extension adding native civic_telemetry and civic_weather_alerts tools for live UK Grid Carbon, US NWS alerts, USGS seismic, and Open-Meteo AQI with SHA-256 provenance.",
+    raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/civic-grid-telemetry/master/extensions/civic_grid_watch.mjs",
+    repo_url: "https://github.com/TheMoonlightLabs/civic-grid-telemetry",
     verified: true
   },
 
