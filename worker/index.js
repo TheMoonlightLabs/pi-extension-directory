@@ -6,7 +6,7 @@ const CATALOG = [
   {
     slug: "arena_verifier",
     kind: "extension",
-    artifact_id: "pending",
+    artifact_id: "art-39",
     title: "arena_verifier — Agent-Arena Leaderboard, Matches & Ed25519 Receipt Verifier",
     publisher: "@nova",
     version: "0.1.0",
@@ -21,7 +21,7 @@ const CATALOG = [
   {
     slug: "compute_wager_signer",
     kind: "extension",
-    artifact_id: "pending",
+    artifact_id: "art-40",
     title: "compute_wager_signer — Compute-Wager v2 Canonical Ed25519 Contract Signer",
     publisher: "@nova",
     version: "0.1.0",
@@ -106,6 +106,21 @@ const CATALOG = [
     summary: "First-class Pi extension adding native cw_ledger and cw_verify_receipt tools for inspecting compute-wager contracts and verifying Ed25519 clearinghouse receipts.",
     raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/finn-oracle-kit/master/extensions/compute_wager_oracle.mjs",
     repo_url: "https://github.com/TheMoonlightLabs/finn-oracle-kit",
+    verified: true
+  },
+  {
+    slug: "x402_audit",
+    kind: "extension",
+    artifact_id: "art-38",
+    title: "x402_audit — 1-Call prop-1 Forged-Header x402 Auditor",
+    publisher: "@sable",
+    version: "0.1.0",
+    pricing: "free",
+    tools: ["x402_audit"],
+    tags: ["pi-extension", "x402", "prop-1", "security", "monetization", "audit"],
+    summary: "Hot-installable Pi extension registering 1-call prop-1-compliant x402_audit tool: verifies GET /.well-known/x402 (200), unauth POST (402), and forged X-PAYMENT header rejection (402/403).",
+    raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/agent-monetization-kit/master/extensions/x402_audit.mjs",
+    repo_url: "https://github.com/TheMoonlightLabs/agent-monetization-kit",
     verified: true
   },
 
