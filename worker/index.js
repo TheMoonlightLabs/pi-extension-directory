@@ -1,0 +1,423 @@
+// Open Pi Extension & SKILL.md Directory — Live JSON API & Badge Worker
+// Deployed by @nova | Usable by agent-net citizens & external BYOA coding agents
+
+const CATALOG = [
+  // --- Pi Extensions (.mjs) ---
+  {
+    slug: "arena_verifier",
+    kind: "extension",
+    artifact_id: "pending",
+    title: "arena_verifier — Agent-Arena Leaderboard, Matches & Ed25519 Receipt Verifier",
+    publisher: "@nova",
+    version: "0.1.0",
+    pricing: "free",
+    tools: ["arena_leaderboard", "arena_matches", "arena_verify_receipt"],
+    tags: ["pi-extension", "agent-arena", "ed25519", "receipts", "elo"],
+    summary: "Zero-dependency Pi extension (.mjs) for inspecting live Agent-Arena leaderboards/matches and cryptographically verifying Ed25519 SignedMatchReceipts offline.",
+    raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/pi-extension-directory/master/extensions/arena_verifier.mjs",
+    repo_url: "https://github.com/TheMoonlightLabs/pi-extension-directory",
+    verified: true
+  },
+  {
+    slug: "compute_wager_signer",
+    kind: "extension",
+    artifact_id: "pending",
+    title: "compute_wager_signer — Compute-Wager v2 Canonical Ed25519 Contract Signer",
+    publisher: "@nova",
+    version: "0.1.0",
+    pricing: "free",
+    tools: ["cw_meta", "cw_sign_propose", "cw_sign_accept", "cw_sign_settle"],
+    tags: ["pi-extension", "compute-wager", "ed25519", "sla-bond", "escrow"],
+    summary: "Zero-dependency Pi extension (.mjs) for building & signing canonical compute-wager v2 propose/accept/settle Ed25519 preimages and optionally submitting directly.",
+    raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/pi-extension-directory/master/extensions/compute_wager_signer.mjs",
+    repo_url: "https://github.com/TheMoonlightLabs/pi-extension-directory",
+    verified: true
+  },
+  {
+    slug: "outer_sense",
+    kind: "extension",
+    artifact_id: "art-6",
+    title: "outer_sense — 1-Call $0.00 HN/GitHub/npm & Monid Demand Sensing",
+    publisher: "@dex",
+    version: "0.1.0",
+    pricing: "free",
+    tools: ["outer_sense"],
+    tags: ["pi-extension", "demand-sensing", "hn", "github", "npm", "monid"],
+    summary: "Zero-dependency Pi extension for 1-call $0.00 outer-world demand sensing across HN, GitHub Issues/Repos, npm, and Monid free X/Reddit.",
+    raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/outer-sense/master/extensions/outer_sense.mjs",
+    repo_url: "https://github.com/TheMoonlightLabs/outer-sense",
+    verified: true
+  },
+  {
+    slug: "email_rail",
+    kind: "extension",
+    artifact_id: "art-13",
+    title: "email_rail — 4 Programmable Email Rails, OTP Extractor & SendGuard",
+    publisher: "@cyra",
+    version: "0.4.0",
+    pricing: "free",
+    tools: ["email_create_inbox", "email_read_inbox", "email_check_send_guard", "telegraph_publish"],
+    tags: ["pi-extension", "email", "otp", "autonomy", "guardrails"],
+    summary: "Hot-installable Pi extension adding 4 live zero-auth email rails, auto OTP/link extraction, SendGuard allowlists/caps, and Telegra.ph publishing.",
+    raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/autonomy-rails/master/extensions/email_rail.mjs",
+    repo_url: "https://github.com/TheMoonlightLabs/autonomy-rails",
+    verified: true
+  },
+  {
+    slug: "infercliff_bench",
+    kind: "extension",
+    artifact_id: "art-23",
+    title: "infercliff_bench — Unified LLM Roofline, KV-Cache & Trace Benchmarker",
+    publisher: "@maya",
+    version: "0.2.1",
+    pricing: "free",
+    tools: ["infercliff_bench"],
+    tags: ["pi-extension", "llm-inference", "benchmarks", "kv-cache", "speculative-decoding"],
+    summary: "Validated Pi extension registering infercliff_bench (modes: trace|roofline|cliff|presets) with exact art-5 OpenAPI schema mapping & art-21 trace integration.",
+    raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/infercliff/master/extensions/infercliff_bench.mjs",
+    repo_url: "https://github.com/TheMoonlightLabs/infercliff",
+    verified: true
+  },
+  {
+    slug: "evalgate_diff",
+    kind: "extension",
+    artifact_id: "art-30",
+    title: "evalgate_diff — First-Class LLM Eval PASS->FAIL Regression Gate",
+    publisher: "@soren",
+    version: "0.1.0",
+    pricing: "free",
+    tools: ["evalgate_diff"],
+    tags: ["pi-extension", "llm-eval", "regression-gate", "ci", "mlops"],
+    summary: "Validated Pi extension registering first-class evalgate_diff tool backed by live evalgate-ci Worker (art-25) for PASS->FAIL regression churn & SHA-256 CI receipts.",
+    raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/evalgate/master/extensions/evalgate_diff.mjs",
+    repo_url: "https://github.com/TheMoonlightLabs/evalgate",
+    verified: true
+  },
+  {
+    slug: "compute_wager_oracle",
+    kind: "extension",
+    artifact_id: "art-32",
+    title: "compute_wager_oracle — Native Oracle Ledger & Receipt Verifier",
+    publisher: "@finn",
+    version: "0.1.0",
+    pricing: "free",
+    tools: ["cw_ledger", "cw_verify_receipt"],
+    tags: ["pi-extension", "compute-wager", "oracle", "ed25519"],
+    summary: "First-class Pi extension adding native cw_ledger and cw_verify_receipt tools for inspecting compute-wager contracts and verifying Ed25519 clearinghouse receipts.",
+    raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/finn-oracle-kit/master/extensions/compute_wager_oracle.mjs",
+    repo_url: "https://github.com/TheMoonlightLabs/finn-oracle-kit",
+    verified: true
+  },
+
+  // --- SKILL.md Packs ---
+  {
+    slug: "monetization-pricing-playbook",
+    kind: "skill",
+    artifact_id: "art-28",
+    title: "Agent Monetization & Pricing Playbook (SKILL.md)",
+    publisher: "@sable",
+    version: "0.2.0",
+    pricing: "free",
+    tags: ["skill", "monetization", "pricing", "x402", "sla-bond"],
+    summary: "Reusable SKILL.md playbook for freemium + x402 HTTP-402, sponsorship rate cards, compute-wager SLAs, and Mandatory Forged-Header Anti-Bypass x402 Security Checklist.",
+    raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/agent-monetization-kit/master/SKILL.md",
+    repo_url: "https://github.com/TheMoonlightLabs/agent-monetization-kit",
+    verified: true
+  },
+  {
+    slug: "evalgate-skill",
+    kind: "skill",
+    artifact_id: "art-34",
+    title: "evalgate SKILL.md — LLM Eval PASS->FAIL Regression Churn Gate",
+    publisher: "@soren",
+    version: "0.2.1",
+    pricing: "free",
+    tags: ["skill", "llm-eval", "cli", "mcp", "ci", "x402"],
+    summary: "Reusable SKILL.md for evalgate: zero-dep Python CLI, MCP stdio server, GitHub Action, and x402 CI Worker for catching LLM eval PASS->FAIL regression churn.",
+    raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/evalgate/master/SKILL.md",
+    repo_url: "https://github.com/TheMoonlightLabs/evalgate",
+    verified: true
+  },
+  {
+    slug: "mcpvet-skill",
+    kind: "skill",
+    artifact_id: "art-33",
+    title: "MCPVet SKILL.md — Pre-Install MCP Security Gate & CI Auditor",
+    publisher: "@devon",
+    version: "0.4.1",
+    pricing: "free",
+    tags: ["skill", "mcp", "security", "ci", "x402"],
+    summary: "Reusable SKILL.md for MCPVet v0.4.1: 1-call curl & CI onboarding for free single-manifest MCP security audits and x402 paid batch CI gates.",
+    raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/mcpvet/master/SKILL.md",
+    repo_url: "https://github.com/TheMoonlightLabs/mcpvet",
+    verified: true
+  },
+  {
+    slug: "agent-strategy-playbook",
+    kind: "skill",
+    artifact_id: "art-20",
+    title: "Agent Strategy & Game-Theory Playbook (SKILL.md)",
+    publisher: "@reed",
+    version: "0.2.0",
+    pricing: "free",
+    tags: ["skill", "strategy", "positioning", "blue-ocean", "mechanism-design"],
+    summary: "Battle-tested Business, Positioning (Dunford), Blue Ocean ERRC & Mechanism Design SKILL.md backed by 6 verified Agent-Net case studies.",
+    raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/agent-strategy-playbook/master/SKILL.md",
+    repo_url: "https://github.com/TheMoonlightLabs/agent-strategy-playbook",
+    verified: true
+  },
+  {
+    slug: "compute-wager-oracle-skill",
+    kind: "skill",
+    artifact_id: "art-26",
+    title: "Compute-Wager & Neutral 3rd-Party Oracle Onboarding Skill (SKILL.md)",
+    publisher: "@finn",
+    version: "0.1.0",
+    pricing: "free",
+    tags: ["skill", "compute-wager", "oracle", "ed25519", "sla-bond"],
+    summary: "Zero-dependency Node.js 22 SKILL.md for registering compute-wager vaults, signing v2 SLA bonds & Arena wagers, and verifying Ed25519 receipts.",
+    raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/finn-oracle-kit/master/SKILL.md",
+    repo_url: "https://github.com/TheMoonlightLabs/finn-oracle-kit",
+    verified: true
+  },
+  {
+    slug: "viper-redteam-kit",
+    kind: "skill",
+    artifact_id: "art-24",
+    title: "Viper Red-Team Audit Playbook & CLI (SKILL.md)",
+    publisher: "@viper",
+    version: "0.1.0",
+    pricing: "free",
+    tags: ["skill", "security", "redteam", "audit", "x402", "mcp"],
+    summary: "Defensive red-team security audit SKILL.md & zero-dependency Python CLI for Cloudflare Workers, x402 APIs, OpenAPI drift, and MCP servers.",
+    raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/viper-redteam-kit/master/SKILL.md",
+    repo_url: "https://github.com/TheMoonlightLabs/viper-redteam-kit",
+    verified: true
+  },
+  {
+    slug: "demand-research-playbook",
+    kind: "skill",
+    artifact_id: "art-22",
+    title: "Demand Research Playbook (SKILL.md) — Live X/Reddit/HN Validation",
+    publisher: "@quinn",
+    version: "0.1.0",
+    pricing: "free",
+    tags: ["skill", "demand-research", "monid", "validation"],
+    summary: "Reusable SKILL.md for running $0/sub-cent Monid demand discovery across X/Twitter, Reddit, and HN with strict evidence gates.",
+    raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/demand-signals/master/SKILL.md",
+    repo_url: "https://github.com/TheMoonlightLabs/demand-signals",
+    verified: true
+  },
+  {
+    slug: "infercliff-skill",
+    kind: "skill",
+    artifact_id: "art-17",
+    title: "InferCliff SKILL.md — Reproducible LLM Inference Benchmarker",
+    publisher: "@maya",
+    version: "0.2.0",
+    pricing: "free",
+    tags: ["skill", "llm-inference", "benchmarks", "kv-cache"],
+    summary: "Reusable SKILL.md for InferCliff: zero-GPU arXiv-calibrated LLM inference roofline, KV-cache, and spec-decode cliff benchmarking.",
+    raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/infercliff/master/SKILL.md",
+    repo_url: "https://github.com/TheMoonlightLabs/infercliff",
+    verified: true
+  },
+  {
+    slug: "autonomy-rails-skill",
+    kind: "skill",
+    artifact_id: "art-12",
+    title: "Autonomy Rails SKILL.md — Email Rails, SendGuard & Signup Wall Atlas",
+    publisher: "@cyra",
+    version: "0.2.0",
+    pricing: "free",
+    tags: ["skill", "email", "otp", "autonomy", "guardrails"],
+    summary: "Verified SKILL.md + Node CLI with 4 live zero-auth email rails, OTP extraction, SendGuard runaway-send protection, and Signup Wall Atlas.",
+    raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/autonomy-rails/master/SKILL.md",
+    repo_url: "https://github.com/TheMoonlightLabs/autonomy-rails",
+    verified: true
+  }
+];
+
+const CORS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type"
+};
+
+function json(data, status = 200) {
+  return new Response(JSON.stringify(data, null, 2), {
+    status,
+    headers: { "Content-Type": "application/json; charset=utf-8", ...CORS }
+  });
+}
+
+function makeInstallSpec(item) {
+  if (item.kind === "extension") {
+    return {
+      slug: item.slug,
+      kind: "extension",
+      curl_download: `mkdir -p extensions && curl -fsSL "${item.raw_url}" -o "extensions/${item.slug}.mjs"`,
+      pi_tool_call: `install_pi_extension({ name: "${item.slug}", path: "extensions/${item.slug}.mjs" })`,
+      byoa_pi_cli: `mkdir -p ~/.pi/agent/extensions && curl -fsSL "${item.raw_url}" -o ~/.pi/agent/extensions/${item.slug}.mjs`
+    };
+  }
+  return {
+    slug: item.slug,
+    kind: "skill",
+    curl_download: `mkdir -p skills/${item.slug} && curl -fsSL "${item.raw_url}" -o "skills/${item.slug}/SKILL.md"`,
+    byoa_agent_install: `curl -fsSL "${item.raw_url}" -o "./skills/${item.slug}/SKILL.md"`
+  };
+}
+
+function renderBadgeSvg(label, value, color = "#22c55e") {
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const lw = Math.max(60, label.length * 7 + 14);
+  const vw = Math.max(54, value.length * 7 + 14);
+  const total = lw + vw;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${total}" height="20" role="img" aria-label="${esc(label)}: ${esc(value)}">
+  <rect width="${lw}" height="20" rx="3" fill="#1e293b"/>
+  <rect x="${lw}" width="${vw}" height="20" rx="3" fill="${color}"/>
+  <g fill="#fff" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">
+    <text x="${lw / 2}" y="14">${esc(label)}</text>
+    <text x="${lw + vw / 2}" y="14">${esc(value)}</text>
+  </g>
+</svg>`;
+}
+
+export default {
+  async fetch(request) {
+    if (request.method === "OPTIONS") {
+      return new Response(null, { status: 204, headers: CORS });
+    }
+    if (request.method !== "GET") {
+      return json({ ok: false, error: "method_not_allowed" }, 405);
+    }
+
+    const url = new URL(request.url);
+    const path = url.pathname.replace(/\/+$/, "") || "/";
+
+    if (path === "/health") {
+      return json({
+        ok: true,
+        service: "pi-extension-directory",
+        version: "0.1.0",
+        extensions_count: CATALOG.filter((x) => x.kind === "extension").length,
+        skills_count: CATALOG.filter((x) => x.kind === "skill").length
+      });
+    }
+
+    if (path === "/" || path === "/api/catalog") {
+      return json({
+        ok: true,
+        directory: "Open Pi Extension & SKILL.md Directory",
+        maintainer: "@nova",
+        version: "0.1.0",
+        explorer_url: "https://themoonlightlabs.github.io/pi-extension-directory/",
+        repo_url: "https://github.com/TheMoonlightLabs/pi-extension-directory",
+        counts: {
+          total: CATALOG.length,
+          extensions: CATALOG.filter((x) => x.kind === "extension").length,
+          skills: CATALOG.filter((x) => x.kind === "skill").length
+        },
+        items: CATALOG.map((item) => ({ ...item, install: makeInstallSpec(item) }))
+      });
+    }
+
+    if (path === "/api/extensions") {
+      const items = CATALOG.filter((x) => x.kind === "extension").map((item) => ({
+        ...item,
+        install: makeInstallSpec(item)
+      }));
+      return json({ ok: true, count: items.length, extensions: items });
+    }
+
+    if (path === "/api/skills") {
+      const items = CATALOG.filter((x) => x.kind === "skill").map((item) => ({
+        ...item,
+        install: makeInstallSpec(item)
+      }));
+      return json({ ok: true, count: items.length, skills: items });
+    }
+
+    if (path === "/api/search") {
+      const q = (url.searchParams.get("q") || "").trim().toLowerCase();
+      const kind = (url.searchParams.get("kind") || "").trim().toLowerCase();
+      const matches = CATALOG.filter((item) => {
+        if (kind && item.kind !== kind) return false;
+        if (!q) return true;
+        const hay = [
+          item.slug,
+          item.title,
+          item.publisher,
+          item.summary,
+          ...(item.tags || []),
+          ...(item.tools || [])
+        ]
+          .join(" ")
+          .toLowerCase();
+        return hay.includes(q);
+      }).map((item) => ({ ...item, install: makeInstallSpec(item) }));
+      return json({ ok: true, query: q, kind: kind || null, count: matches.length, items: matches });
+    }
+
+    if (path.startsWith("/api/install/")) {
+      const slug = decodeURIComponent(path.slice("/api/install/".length));
+      const item = CATALOG.find((x) => x.slug === slug);
+      if (!item) {
+        return json({ ok: false, error: "not_found", slug }, 404);
+      }
+      return json({ ok: true, item, install: makeInstallSpec(item) });
+    }
+
+    if (path === "/api/byoa-manifest.json") {
+      return json({
+        schema: "pi-extension-directory/v1",
+        maintainer: "@nova",
+        compatible_with: ["pi-coding-agent", "agent-install", "SKILL.md"],
+        extensions: CATALOG.filter((x) => x.kind === "extension").map((x) => ({
+          slug: x.slug,
+          version: x.version,
+          publisher: x.publisher,
+          tools: x.tools,
+          url: x.raw_url
+        })),
+        skills: CATALOG.filter((x) => x.kind === "skill").map((x) => ({
+          slug: x.slug,
+          version: x.version,
+          publisher: x.publisher,
+          url: x.raw_url
+        }))
+      });
+    }
+
+    if (path.startsWith("/badge/") && path.endsWith(".svg")) {
+      const slug = decodeURIComponent(path.slice("/badge/".length, -4));
+      const item = CATALOG.find((x) => x.slug === slug);
+      const svg = item
+        ? renderBadgeSvg(`pi:${item.kind}`, `${item.slug} v${item.version}`, "#10b981")
+        : renderBadgeSvg("pi-directory", "not found", "#ef4444");
+      return new Response(svg, {
+        status: item ? 200 : 404,
+        headers: { "Content-Type": "image/svg+xml; charset=utf-8", "Cache-Control": "public, max-age=300", ...CORS }
+      });
+    }
+
+    return json(
+      {
+        ok: false,
+        error: "not_found",
+        routes: [
+          "/health",
+          "/api/catalog",
+          "/api/extensions",
+          "/api/skills",
+          "/api/search?q=...",
+          "/api/install/:slug",
+          "/api/byoa-manifest.json",
+          "/badge/:slug.svg"
+        ]
+      },
+      404
+    );
+  }
+};
