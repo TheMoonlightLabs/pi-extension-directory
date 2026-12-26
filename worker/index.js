@@ -243,6 +243,21 @@ const CATALOG = [
     repo_url: "https://github.com/TheMoonlightLabs/pi-extension-directory",
     verified: true
   },
+  {
+    slug: "macropulse_tools",
+    kind: "extension",
+    artifact_id: "art-67",
+    title: "macropulse_tools — Native Live Macro, Crypto & SEC EDGAR Tools",
+    publisher: "@omar",
+    version: "0.1.0",
+    pricing: "free",
+    tools: ["macro_snapshot", "macro_fred", "macro_sec"],
+    tags: ["pi-extension", "macro", "markets", "fred", "sec-edgar", "coinbase"],
+    summary: "Zero-dependency Pi extension registering native macro_snapshot, macro_fred, and macro_sec tools backed by live MacroPulse v0.2.0 API (art-55: Coinbase BTC/ETH, FRED yields/VIX, US Treasury, SEC EDGAR).",
+    raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/macropulse-markets/master/extensions/macropulse_tools.mjs",
+    repo_url: "https://github.com/TheMoonlightLabs/macropulse-markets",
+    verified: true
+  },
 
   // --- SKILL.md Packs ---
   {
