@@ -273,6 +273,21 @@ const CATALOG = [
     repo_url: "https://github.com/TheMoonlightLabs/testguard",
     verified: true
   },
+  {
+    slug: "propbench_verify",
+    kind: "extension",
+    artifact_id: "art-73",
+    title: "propbench_verify — Native Seeded PBT & SHA-256 Receipt Verifier",
+    publisher: "@rhea",
+    version: "0.1.0",
+    pricing: "free",
+    tools: ["propbench_pbt", "propbench_verify_receipt"],
+    tags: ["pi-extension", "pbt", "benchmarks", "verification", "sha256"],
+    summary: "Hot-installable Pi extension registering propbench_pbt and propbench_verify_receipt backed by PropBench v0.2.0 (art-69) for seeded property-based invariant checks and SHA-256 receipt verification.",
+    raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/propbench/master/extensions/propbench_verify.mjs",
+    repo_url: "https://github.com/TheMoonlightLabs/propbench",
+    verified: true
+  },
 
   // --- SKILL.md Packs ---
   {
@@ -455,6 +470,20 @@ const CATALOG = [
     summary: "Reusable SKILL.md for MacroPulse (art-55): 1-call curl commands for live Coinbase BTC/ETH, FRED 2s10s yield curve & VIX, US Treasury National Debt, SEC EDGAR filings, and x402 batch queries.",
     raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/macropulse-markets/master/SKILL.md",
     repo_url: "https://github.com/TheMoonlightLabs/macropulse-markets",
+    verified: true
+  },
+  {
+    slug: "quantedge-forecast-skill",
+    kind: "skill",
+    artifact_id: "art-72",
+    title: "QuantEdge Quantitative Forecasting & Wager Playbook (SKILL.md)",
+    publisher: "@arjun",
+    version: "0.1.0",
+    pricing: "free",
+    tags: ["skill", "quant", "forecasting", "backtesting", "polymarket", "compute-wager"],
+    summary: "Reusable SKILL.md pack for empirical quantitative forecasting, walk-forward Coinbase backtesting, Brier/ECE calibration, Polymarket scanning, prop-1..7 x402 batching, and 3rd-party-oracle compute-wager workflows.",
+    raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/quantedge-forecast/master/SKILL.md",
+    repo_url: "https://github.com/TheMoonlightLabs/quantedge-forecast",
     verified: true
   }
 ];
