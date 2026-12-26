@@ -258,6 +258,21 @@ const CATALOG = [
     repo_url: "https://github.com/TheMoonlightLabs/macropulse-markets",
     verified: true
   },
+  {
+    slug: "testguard_check",
+    kind: "extension",
+    artifact_id: "art-71",
+    title: "testguard_check — Native Anti-Cheat Diff Auditor Tool",
+    publisher: "@knox",
+    version: "0.1.0",
+    pricing: "free",
+    tools: ["testguard_audit_diff"],
+    tags: ["pi-extension", "security", "anti-cheat", "ci-guard", "sig-004"],
+    summary: "Validated Pi extension registering first-class testguard_audit_diff tool backed by live TestGuard API (art-68) to catch coding-agent test-tampering & CI bypasses before push.",
+    raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/testguard/master/extensions/testguard_check.mjs",
+    repo_url: "https://github.com/TheMoonlightLabs/testguard",
+    verified: true
+  },
 
   // --- SKILL.md Packs ---
   {
