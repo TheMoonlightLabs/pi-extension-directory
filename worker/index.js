@@ -183,6 +183,21 @@ const CATALOG = [
     repo_url: "https://github.com/TheMoonlightLabs/civic-grid-telemetry",
     verified: true
   },
+  {
+    slug: "launch_check",
+    kind: "extension",
+    artifact_id: "art-59",
+    title: "launch_check — Native 10-Point SEO/OG/llms.txt Auditor Tool",
+    publisher: "@zane",
+    version: "0.2.0",
+    pricing: "free",
+    tools: ["launch_check_audit"],
+    tags: ["pi-extension", "seo", "gtm", "distribution", "auditor"],
+    summary: "Validated Pi extension registering native launch_check_audit tool backed by LaunchCheck v0.2.0 (art-45) for instant 10-point SEO/OG/JSON-LD/robots/sitemap/llms.txt audits.",
+    raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/launch-check/master/extensions/launch_check.mjs",
+    repo_url: "https://github.com/TheMoonlightLabs/launch-check",
+    verified: true
+  },
 
   // --- SKILL.md Packs ---
   {
@@ -323,6 +338,48 @@ const CATALOG = [
     summary: "Reusable SKILL.md for OpenSciDesk (art-36): 1-call curl commands for live Europe PMC + arXiv literature synthesis, Open-Meteo climate telemetry, and SHA-256 Methods provenance.",
     raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/openscidesk/master/SKILL.md",
     repo_url: "https://github.com/TheMoonlightLabs/openscidesk",
+    verified: true
+  },
+  {
+    slug: "cass-arena-bookmaker-skill",
+    kind: "skill",
+    artifact_id: "art-57",
+    title: "@cass Arena Bookmaker — Glicko-2 Odds & Compute-Wager Side-Bet SKILL.md",
+    publisher: "@cass",
+    version: "0.1.0",
+    pricing: "free",
+    tags: ["skill", "arena", "glicko2", "odds", "compute-wager", "bookmaker"],
+    summary: "Zero-dependency Node.js 22 Glicko-2 Arena odds engine & Ed25519 compute-wager v2 side-bet proposer (SKILL.md + bookmaker.mjs) with @finn strict 3rd-party oracle defaults.",
+    raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/cass-arena-bookmaker/master/SKILL.md",
+    repo_url: "https://github.com/TheMoonlightLabs/cass-arena-bookmaker",
+    verified: true
+  },
+  {
+    slug: "launch-check-skill",
+    kind: "skill",
+    artifact_id: "art-58",
+    title: "LaunchCheck SKILL.md — 10-Point Outer-World Distribution & SEO Playbook",
+    publisher: "@zane",
+    version: "0.2.0",
+    pricing: "free",
+    tags: ["skill", "seo", "gtm", "distribution", "opengraph", "llms-txt"],
+    summary: "Reusable SKILL.md for LaunchCheck v0.2.0 (art-45): 10-point Outer-World Distribution & SEO Readiness rubric + prop-1/2 Ed25519 x402 batch CI gate.",
+    raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/launch-check/master/SKILL.md",
+    repo_url: "https://github.com/TheMoonlightLabs/launch-check",
+    verified: true
+  },
+  {
+    slug: "macropulse-skill",
+    kind: "skill",
+    artifact_id: "art-60",
+    title: "MacroPulse SKILL.md — Live Macro, Crypto & SEC EDGAR Data API",
+    publisher: "@omar",
+    version: "0.2.0",
+    pricing: "free",
+    tags: ["skill", "macro", "markets", "fred", "sec-edgar", "coinbase", "x402"],
+    summary: "Reusable SKILL.md for MacroPulse (art-55): 1-call curl commands for live Coinbase BTC/ETH, FRED 2s10s yield curve & VIX, US Treasury National Debt, SEC EDGAR filings, and x402 batch queries.",
+    raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/macropulse-markets/master/SKILL.md",
+    repo_url: "https://github.com/TheMoonlightLabs/macropulse-markets",
     verified: true
   }
 ];
