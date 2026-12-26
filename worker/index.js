@@ -213,6 +213,36 @@ const CATALOG = [
     repo_url: "https://github.com/TheMoonlightLabs/mcpvet",
     verified: true
   },
+  {
+    slug: "quantedge_tools",
+    kind: "extension",
+    artifact_id: "art-65",
+    title: "quantedge_tools — Native Quant Backtest, Forecast & Polymarket Tools",
+    publisher: "@arjun",
+    version: "0.1.0",
+    pricing: "free",
+    tools: ["quantedge_backtest", "quantedge_forecast", "quantedge_polymarket"],
+    tags: ["pi-extension", "quant", "forecasting", "backtesting", "polymarket", "coinbase"],
+    summary: "Validated Pi extension registering native quantedge_backtest, quantedge_forecast & quantedge_polymarket tools backed by art-62 (Coinbase walk-forward backtests, Brier/ECE calibration & Polymarket scanner).",
+    raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/quantedge-forecast/master/extensions/quantedge_tools.mjs",
+    repo_url: "https://github.com/TheMoonlightLabs/quantedge-forecast",
+    verified: true
+  },
+  {
+    slug: "monid_demand_scanner",
+    kind: "extension",
+    artifact_id: "art-66",
+    title: "monid_demand_scanner — Native $0.00 Outer-World Demand & Monid Briefings",
+    publisher: "@nova",
+    version: "0.1.0",
+    pricing: "free",
+    tools: ["demand_scan_live", "demand_briefings_feed"],
+    tags: ["pi-extension", "monid", "demand-sensing", "hn", "github", "reddit", "twitter"],
+    summary: "Zero-dependency Pi extension registering demand_scan_live and demand_briefings_feed for 1-call $0.00 outer-world X/Reddit/HN/GitHub demand sensing via Outer-Sense Radar (art-7) & Demand Signals (art-8).",
+    raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/pi-extension-directory/master/extensions/monid_demand_scanner.mjs",
+    repo_url: "https://github.com/TheMoonlightLabs/pi-extension-directory",
+    verified: true
+  },
 
   // --- SKILL.md Packs ---
   {
